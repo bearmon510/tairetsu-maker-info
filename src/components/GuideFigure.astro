@@ -1,0 +1,48 @@
+---
+import { batchSlots, media, umbrellaComparisonPoster, type Capture as Recording } from '../data/media';
+import { path } from '../lib/paths';
+import Capture from './Capture.astro';
+import Icon from './Icon.astro';
+
+const figures = {
+  stage3d: media['stage-100'][0],
+  stage2d: media['stage-100'][1],
+  stageVideo: media['stage-100'][2],
+  slots: batchSlots,
+  batch: media['batch-paths'][0],
+  batchDone: media['batch-paths'][1],
+  mirror: media['mirror-five'][0],
+  swap: media['swap-pairs'][0],
+  takes3d: media['compare-takes'][0],
+  takes2d: media['compare-takes'][1],
+  parade3d: media['parade-60'][0],
+  parade2d: media['parade-60'][1],
+  music: media['music-beats'][0],
+  pencil: media['pencil-draw'][0],
+  edit3d: media['audience-edit'][0],
+  multiCam: media['audience-edit'][1],
+  propAiVideo: media['prop-studio'][0],
+  studio: media['prop-studio'][1],
+  backdrop: media['prop-studio'][2],
+  umbrellaVideo: media['umbrella-36'][0],
+  umbrellaPoster: umbrellaComparisonPoster,
+  umbrella: media['umbrella-36'][1],
+  viewer2d: media['viewer-phone'][0],
+  viewer3d: media['viewer-phone'][1],
+  collaboration: media.collaboration[0],
+  pdf: media['print-roster'][0],
+  roster: media['print-roster'][1],
+  shareSheet: media['print-roster'][2],
+  ipad: media['device-plans'][0],
+  iphone: media['device-plans'][1],
+} as const satisfies Record<string, Recording>;
+interface Props { view: keyof typeof figures; caption: string }
+const { view, caption } = Astro.props;
+const interactive = view === 'batch' || view === 'mirror' || view === 'swap';
+---
+<div class="recipe-figure">
+  <Capture asset={figures[view]} caption={caption}/>
+  {interactive && <a data-pagefind-ignore class="link" href={path('#try-'+view)}>
+    {view === 'batch' ? '一括配置' : figures[view].label}を試す<Icon name="arrow"/>
+  </a>}
+</div>

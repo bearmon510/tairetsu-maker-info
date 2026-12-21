@@ -1,0 +1,60 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import ChapterHeading from '../components/ChapterHeading.astro';
+import MediaStage from '../components/MediaStage.astro';
+import Demo from '../components/Demo.astro';
+import Icon from '../components/Icon.astro';
+import JaText from '../components/JaText.astro';
+import Plans from '../components/Plans.astro';
+import { chapters, numberOf, product } from '../data/product';
+import { ui, homeText as h, demoUI as d } from '../data/ui';
+import { path } from '../lib/paths';
+import '../styles/home.css';
+---
+<Layout>
+  <Hero/>
+  <div class="demos">
+    <div class="wrap">
+      {chapters.slice(1,4).map((chapter,i) => (
+        <section id={chapter.id} class:list={['demo-chapter', { major: i === 0 }]}>
+          <div class="chapter-intro">
+            <ChapterHeading chapter={chapter}/>
+            <MediaStage name={chapter.mediaSlot}/>
+          </div>
+          <Demo kind={(['batch','mirror','swap'] as const)[i]}/>
+          {i === 0 && <p class="demo-note">{d.caption}</p>}
+        </section>
+      ))}
+    </div>
+  </div>
+
+  <section class="directory wrap" id="features">
+    <div class="directory-top">
+      <h2>{ui.index}</h2>
+      <a href={path('guides/')} class="link">{h.more}<Icon name="chevron" size={16}/></a>
+    </div>
+    <div class="feature-list">
+      {chapters.map(chapter => <a href={'#'+chapter.id}>
+        <span>{numberOf(chapter)}</span><JaText text={chapter.label}/><Icon name="down" size={16}/>
+      </a>)}
+    </div>
+  </section>
+  <div class="gallery">
+    <div class="wrap">
+      {chapters.slice(4,14).map(chapter => (
+        <section class:list={['feature', { wide: chapter.id === 'depth' || chapter.id === 'props' }]} id={chapter.id}>
+          <div class="card-copy">
+            <ChapterHeading chapter={chapter}/>
+            {chapter.id === 'props' && <div class="pro-note">
+              <p>無地の幕・旗は無料。{ui.trial}</p>
+              <p><strong>{product.pro.name}</strong>{ui.pro}</p>
+            </div>}
+          </div>
+          <MediaStage name={chapter.mediaSlot}/>
+        </section>
+      ))}
+    </div>
+  </div>
+  <Plans/>
+</Layout>

@@ -1,0 +1,17 @@
+---
+import { splitJaPhrases } from '../lib/ja-phrase';
+interface Props {
+  text: string;
+  bare?: boolean;
+}
+const { text, bare = false } = Astro.props;
+const parts = splitJaPhrases(text).map(chunk => ({
+  body: chunk.trimEnd(),
+  trail: chunk.slice(chunk.trimEnd().length),
+}));
+---
+{bare ? (
+  parts.map(({ body, trail }) => <><span class="phrase">{body}</span>{trail}</>)
+) : (
+  <span class="ja-text">{parts.map(({ body, trail }) => <><span class="phrase">{body}</span>{trail}</>)}</span>
+)}

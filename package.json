@@ -1,0 +1,23 @@
+{
+  "name": "tairetsu-maker-info",
+  "type": "module",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev --port 5396",
+    "build": "astro build && pagefind --site dist",
+    "preview": "astro preview --port 5396",
+    "check": "astro check && tsc --noEmit",
+    "test": "vitest run --maxWorkers 2"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^8.2.0",
+    "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "pagefind": "^1.6.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,69 @@
+---
+import '../styles/global.css';
+import { product, chapters } from '../data/product';
+import { ui } from '../data/ui';
+import { path } from '../lib/paths';
+import ImageViewer from '../components/ImageViewer.astro';
+import Icon from '../components/Icon.astro';
+interface Props { title?: string; description?: string }
+const { title, description = product.description } = Astro.props;
+const pageTitle = title ? title + ' | ' + product.name : product.name + ' | ' + chapters[0].title;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff"/>
+    <meta name="description" content={description}/>
+    <meta name="color-scheme" content="light"/>
+    <link rel="icon" href={path('app-icon.png')} type="image/png" sizes="128x128"/>
+    <link rel="apple-touch-icon" href={path('app-icon.png')}/>
+    <link rel="canonical" href={canonical}/>
+    <meta property="og:title" content={pageTitle}/>
+    <meta property="og:description" content={description}/>
+    <meta property="og:url" content={canonical}/>
+    <meta property="og:type" content={title ? 'article' : 'website'}/>
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">{ui.skip}</a>
+    <header class="top" data-pagefind-ignore>
+      <div class="wrap bar">
+        <a class="brand" href={path()}><img src={path('app-icon.webp')} width="38" height="38" alt=""/>{product.name}</a>
+        <nav id="nav">{ui.nav.map(([name, href]) => <a href={path(href)}>{name}</a>)}</nav>
+        <a class="store" href={product.store}>{ui.store}<Icon name="upRight" size={14}/></a>
+        <button class="menu" aria-label={ui.menu} aria-controls="nav" aria-expanded="false"><Icon name="menu" size={22}/><Icon name="close" size={22}/></button>
+      </div>
+    </header>
+    <main id="main"><slot/></main>
+    <footer data-pagefind-ignore>
+      <div class="wrap">
+        <div class="foot-row">
+          <a href={path()} class="brand"><img src={path('app-icon.webp')} width="34" height="34" alt=""/>{product.name}</a>
+          <a href={path('guides/')}>{ui.guideTitle}</a>
+          <a href={product.support}>{ui.support}<Icon name="upRight" size={14}/></a>
+          <a href={product.store}>{ui.store}<Icon name="upRight" size={14}/></a>
+        </div>
+        <div class="foot-row meta"><span>© 2026 {product.name}</span><span>{product.version} · Build {product.build}</span></div>
+      </div>
+    </footer>
+    <ImageViewer/>
+    <script>
+      const menu = document.querySelector<HTMLButtonElement>('.menu')!;
+      const header = document.querySelector('header')!;
+      function openMenu(open: boolean) {
+        header.classList.toggle('opened', open);
+        menu.setAttribute('aria-expanded', String(open));
+      }
+      menu.addEventListener('click', () => openMenu(menu.getAttribute('aria-expanded') !== 'true'));
+      document.addEventListener('click', e => {
+        if (!(e.target instanceof Element && e.target.closest('.menu'))) openMenu(false);
+      });
+      header.addEventListener('focusout', e => {
+        if (e.relatedTarget instanceof Node && !header.contains(e.relatedTarget)) openMenu(false);
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,92 @@
+.media-stage { min-width: 0; container-type: inline-size }
+.view-switch {
+  width: fit-content; max-width: 100%; margin: 0 auto 20px;
+  display: flex; align-items: stretch; gap: 2px;
+  padding: 4px; border: 1px solid var(--line); border-radius: 32px;
+  background: var(--section);
+}
+.view-switch button {
+  padding: 0 16px; border-radius: 28px; text-wrap: balance; line-height: 1.4;
+  font-weight: 600; font-size: 14px;
+}
+.view-switch button:hover { color: var(--accent) }
+.view-switch button[aria-pressed=true] {
+  color: var(--accent); background: var(--paper);
+  box-shadow: 0 1px 2px var(--line), 0 2px 8px rgba(15,23,42,.09);
+}
+.media-view { min-width: 0 }
+.capture { position: relative; color: var(--muted); width: 100%; container-type: inline-size }
+.device {
+  --edge: clamp(1.5px, .33cqw, 3.5px);
+  position: relative; isolation: isolate;
+  padding: calc(1.82% + var(--edge)); border-radius: 5% / 7%;
+  background: linear-gradient(127deg, #818489, #e8eaeb 5%, #999da2 23%, #62666b 48%, #d5d7da 66%, #93989c 93%, #c3c6c9);
+  box-shadow: 0 0 0 .65px #777c80, 0 3px 5px rgba(15,23,42,.1), 0 18px 30px -12px rgba(15,23,42,.21);
+}
+.device::before {
+  content: ""; position: absolute; z-index: -1; inset: var(--edge); border-radius: inherit;
+  background: #161719; box-shadow: inset 0 1px 2px #56585a;
+}
+.device::after {
+  content: ""; position: absolute; left: 50%; top: calc(.91cqw + var(--edge));
+  width: .84%; aspect-ratio: 1; transform: translate(-50%,-50%); border-radius: 50%;
+  background: radial-gradient(circle at 60% 40%, #434a60, #101421 35%, #20222b 65%); border: .5px solid #343740;
+}
+.screen { position: relative; border-radius: 3.2% / 4.55%; overflow: hidden; background: var(--paper) }
+.screen img,.screen video { display: block; width: 100%; height: auto }
+.screen video { aspect-ratio: 1600 / 1112; object-fit: contain }
+.hero .device { box-shadow: 0 0 0 .75px #71767c, 0 5px 9px -2px rgba(15,23,42,.14), 0 32px 56px -20px rgba(15,23,42,.25) }
+.capture-caption {
+  margin-top: 12px; min-height: 44px; display: flex; align-items: center; justify-content: center;
+  font-size: 13px; gap: 10px; text-align: center; line-height: 1.65;
+}
+.capture-caption .enlarge,.film-label { font-size: 13px; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap }
+.enlarge { color: var(--accent); flex-shrink: 0 }
+.enlarge::after { content: ""; position: absolute; inset: 0; cursor: zoom-in; border-radius: 6% }
+.enlarge:not(:disabled):active { transform: none }
+.enlarge:hover { text-decoration: underline; text-underline-offset: 4px }
+.play-film {
+  position: absolute; inset: 0; margin: auto; width: clamp(52px, 12cqw, 80px); height: fit-content; aspect-ratio: 1;
+  border-radius: 50%; color: var(--accent); background: rgba(255,255,255,.95);
+  box-shadow: 0 4px 24px rgba(15,23,42,.18), 0 0 0 1px var(--line); padding-left: 4px;
+}
+.play-film:hover { color: var(--paper); background: var(--accent) }
+.portrait .device { padding: 2.6%; border-radius: 7% / 5% }
+.portrait .device::after { top: 1.42cqw; width: 1.1% }
+.portrait .screen { border-radius: 4.8% / 3.4% }
+.iphone .device { --edge: clamp(1.5px, 1cqw, 3px); border-radius: 16% / 7.8%; padding: 5% 3.6% }
+.iphone .device::after { display: none }
+.iphone .screen { border-radius: 10% / 4.65% }
+.comparison .device {
+  padding: 0; border-radius: 18px; background: #111318;
+  box-shadow: 0 12px 34px -8px rgba(15,23,42,.22), 0 0 0 1px var(--line);
+}
+.comparison .device::before,.comparison .device::after { display: none }
+.comparison .screen { border-radius: 18px; background: #111318 }
+.comparison .screen video { aspect-ratio: 840 / 1060 }
+.comparison .capture-caption { flex-wrap: wrap; row-gap: 4px }
+.paired { display: flex; align-items: end; justify-content: center; gap: 5% }
+.paired .media-view { flex: 1 }
+.paired .capture-caption { color: var(--body); font-weight: 600; margin-top: 16px }
+.paired .enlarge { font-weight: 400 }
+[data-media-slot="device-plans"] .media-view:last-child { flex: .237 }
+[data-media-slot="umbrella-36"] .portrait { width: 70%; margin-inline: auto }
+@container (max-width: 515px) {
+  .view-switch button { font-size: 13px; padding-inline: 11px }
+  [data-media-slot="print-roster"] .view-switch button { font-size: 13px; padding-inline: 9px }
+}
+@container (max-width: 425px) {
+  [data-media-slot="print-roster"] .view-switch { border-radius: 24px }
+  [data-media-slot="print-roster"] .view-switch button { flex: 1; font-size: 12px; padding: 3px 8px }
+}
+@container (max-width: 378px) {
+  .view-switch button { font-size: 12px; padding-inline: 8px }
+  .play-film svg { width: 20px }
+}
+@container (max-width: 330px) {
+  .view-switch button svg { display: none }
+}
+@container (max-width: 217px) {
+  .paired .capture-caption { gap: 2px; font-size: 12px }
+  .paired .enlarge { font-size: 0; gap: 0; min-width: 28px }
+}

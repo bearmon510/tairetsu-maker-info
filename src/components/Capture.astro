@@ -1,0 +1,65 @@
+---
+import { dimensions, type Capture } from '../data/media';
+import { path } from '../lib/paths';
+import Icon from './Icon.astro';
+import '../styles/media.css';
+
+interface Props {
+  asset: Capture;
+  priority?: boolean;
+  caption?: string;
+}
+const { asset, priority = false, caption } = Astro.props;
+const [width, height] = dimensions[asset.device];
+---
+<figure class:list={['capture', asset.device]}>
+  <div class="device">
+    <div class="screen">
+      {asset.kind === 'image' ? (
+        <img src={path(asset.src)} alt={asset.alt} width={width} height={height}
+          loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : 'auto'} decoding="async"/>
+      ) : (
+        <>
+          <video controls playsinline preload="none" width={width} height={height}
+            poster={path(asset.poster)} src={path(asset.src)} aria-label={asset.alt}></video>
+          <button data-pagefind-ignore class="play-film" hidden aria-label={asset.label + 'を再生'}><Icon name="play" size={28}/></button>
+        </>
+      )}
+    </div>
+  </div>
+  <figcaption class="capture-caption">
+    {caption && <span>{caption}</span>}
+    {asset.kind === 'image' ?
+      <button data-pagefind-ignore class="enlarge" data-label={asset.label} aria-haspopup="dialog" aria-label={asset.label + 'を拡大'}>
+        <Icon name="expand" size={16}/>{caption ? '拡大' : '画面を拡大'}
+      </button> :
+      <span data-pagefind-ignore class="film-label"><Icon name="play" size={12}/>収録動画</span>}
+  </figcaption>
+</figure>
+
+<script>
+  const films = document.querySelectorAll<HTMLVideoElement>('.capture video');
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) (entry.target as HTMLVideoElement).pause();
+    }
+  });
+  for (const video of films) {
+    const play = video.nextElementSibling as HTMLButtonElement;
+    const showPoster = () => {
+      video.controls = false;
+      play.hidden = false;
+    };
+    showPoster();
+    play.addEventListener('click', () => {
+      play.hidden = true;
+      video.controls = true;
+      video.play().catch(showPoster);
+    });
+    video.addEventListener('ended', () => {
+      video.load();
+      showPoster();
+    });
+    observer.observe(video);
+  }
+</script>

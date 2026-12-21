@@ -1,0 +1,69 @@
+---
+import { demoUI as d } from '../data/ui';
+import { previous, groups } from '../lib/demos/batch';
+import Icon from './Icon.astro';
+import '../styles/demo.css';
+
+interface Props { kind: 'batch' | 'mirror' | 'swap' }
+const { kind } = Astro.props;
+const batch = kind === 'batch';
+const mirror = kind === 'mirror';
+const xTicks = Array.from({ length: 17 }, (_, i) => Math.abs(i - 8));
+const yTicks = Array.from({ length: 11 }, (_, i) => (10 - i) + 'm');
+---
+<div class:list={['demo', kind]} data-demo={kind} id={'try-'+kind}>
+  <div class="demo-head">
+    <h3>ブラウザで操作体験</h3>
+    <div class="demo-tools">
+      <button data-action="example" aria-pressed="false"><Icon name="play" size={14}/>{d.example}</button>
+      <button data-action="try" aria-pressed="true"><Icon name="hand" size={16}/>{d.try}</button>
+      <button data-action="reset"><Icon name="reset" size={16}/>{d.reset}</button>
+    </div>
+  </div>
+  <div class="instructions" role="status">{batch ? d.tap : mirror ? d.mirrorStart : d.swapStart}</div>
+  <div class="board-panel">
+    {kind === 'swap' && <div class="swap-bar">
+      <Icon name="swap" size={17}/><span>1人目をタップ</span><button data-action="finish">終了</button>
+    </div>}
+    <div class="board" role="group" aria-label={d.stage}>
+      <div class="rulers" aria-hidden="true">
+        {xTicks.map((value,i) => value !== 0 && <span class="x-tick" style={{ left: (i+1)/18*100+'%' }}>{value}</span>)}
+        {yTicks.map((value,i) => <span class="y-tick" style={{ top: i*10+'%' }}><span>{value}</span><span>{value}</span></span>)}
+      </div>
+      <div class="center-line" aria-hidden="true"></div>
+      {batch && previous.map(p => <span class="ghost" data-member={p.id} data-group-index={p.group}
+        style={{ left: p.x/18*100+'%', top: p.y*10+'%', '--ink': d.colors[p.group] }}>{d.members[p.id-1]}</span>)}
+      {batch && <svg class="routes" viewBox="0 0 18 10" preserveAspectRatio="none" aria-hidden="true"></svg>}
+      <div class="pieces"></div>
+    </div>
+    {batch && <div class="dock">
+      <div class="chips" role="group" aria-label={d.group}>
+        {groups.map(g => <button style={{ '--ink': d.colors[g] }} data-group={g} aria-pressed={g===0}>
+          <i></i>{d.groups[g]} <span>0/4</span>
+        </button>)}
+      </div>
+      <div class="assignment">
+        <div class="modes" role="group" aria-label={d.mode}>
+          {Object.entries(d.modes).map(([key,label]) => <button data-mode={key} aria-pressed={key==='optimal'}>{label}</button>)}
+        </div>
+        <button data-action="assign" disabled><Icon name="check"/>{d.assign}<span>（合計0人）</span></button>
+      </div>
+    </div>}
+    {mirror && <div class="dock mirror-steps">
+      <button data-action="reflect">{d.mirror}</button><Icon name="chevron" size={15}/>
+      <button data-action="assign" disabled><Icon name="check"/>{d.assign}</button>
+    </div>}
+  </div>
+  {batch && <div class="comparison" hidden>
+    <div class="panel-title">{d.compare}<small data-source>{d.custom}</small></div>
+    <div class="metrics">
+      {(['tap','optimal','front'] as const).map(key => <button data-result={key} disabled>
+        <span>{d.modes[key]}</span><strong></strong>
+      </button>)}
+    </div>
+  </div>}
+</div>
+<script>
+  import { mountDemo } from '../lib/demo-ui';
+  document.querySelectorAll<HTMLElement>('[data-demo]').forEach(mountDemo);
+</script>

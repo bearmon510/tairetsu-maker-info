@@ -1,0 +1,23 @@
+---
+import { chapters, product } from '../data/product';
+import { ui } from '../data/ui';
+import { path } from '../lib/paths';
+import MediaStage from './MediaStage.astro';
+import Icon from './Icon.astro';
+import JaText from './JaText.astro';
+import '../styles/hero.css';
+const hero = chapters[0];
+---
+<section class="hero" id={hero.id}>
+  <div class="intro wrap">
+    <span class="badge"><Icon name="tablet" size={17}/>{ui.recommend}</span>
+    <h1><JaText bare text={hero.title}/></h1>
+    <p><JaText bare text={hero.body}/></p>
+    <div class="actions">
+      <a href={path('guides/')} class="pill">{ui.guide}<Icon name="chevron" size={17}/></a>
+      <a href={product.store} class="pill-secondary">{ui.store}<Icon name="upRight" size={16}/></a>
+      <a href="#try-batch" class="link action-tertiary">{ui.try}<Icon name="down" size={16}/></a>
+    </div>
+  </div>
+  <MediaStage name={hero.mediaSlot}/>
+</section>

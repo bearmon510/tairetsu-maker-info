@@ -1,0 +1,63 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Search from '../../components/Search.astro';
+import Icon from '../../components/Icon.astro';
+import JaText from '../../components/JaText.astro';
+import { dimensions, media } from '../../data/media';
+import { chapters, categories, product } from '../../data/product';
+import { ui } from '../../data/ui';
+import { recipes } from '../../lib/guides';
+import { path } from '../../lib/paths';
+import '../../styles/guides.css';
+---
+<Layout title={ui.guideTitle} description={ui.guideDesc}>
+  <div class="guides-bg">
+    <div class="hub wrap">
+      <div class="hub-head">
+        <p class="eyebrow">{product.name}　{product.version}</p>
+        <h1>{ui.guideTitle}</h1>
+        <p><JaText bare text={ui.guideDesc}/></p>
+        <Search/>
+      </div>
+      <h2>{ui.recipes}</h2>
+      <div class="recipes">
+        {recipes.map(entry => {
+          const chapter = chapters.find(c => c.category === entry.data.category)!;
+          const views = media[chapter.mediaSlot];
+          const covers = chapter.category === 'depth' ? [media['audience-edit'][1]]
+            : views[0].device === 'ipad' ? [views[0]] : views;
+          return (
+            <a href={path('guides/'+entry.id+'/')}>
+              <div class="recipe-cover">
+                {covers.map(cover => {
+                  const [width, height] = dimensions[cover.device];
+                  return <img src={path(cover.kind === 'video' ? cover.poster : cover.src)}
+                    width={width} height={height} alt="" decoding="async" loading={entry.data.order <= 3 ? 'eager' : 'lazy'}/>;
+                })}
+              </div>
+              <div class="recipe-copy">
+                <h3><JaText bare text={entry.data.title}/></h3>
+                <p>{entry.data.description}</p>
+              </div>
+              <span class="link">{ui.read}<Icon name="arrow" size={16}/></span>
+            </a>
+          );
+        })}
+      </div>
+      <h2>{ui.categories}</h2>
+      <div class="categories">
+        {categories.map((category,i) => {
+          const published = recipes.filter(r => r.data.category===category.id);
+          const matching = chapters.filter(c => c.category===category.id);
+          return <section id={'category-'+category.id}>
+            <div class="category-head"><span>{String(i+1).padStart(2,'0')}</span></div>
+            <h3><JaText bare text={category.name}/></h3>
+            <p>{category.detail}</p>
+            {published.map(entry=><a class="link" href={path('guides/'+entry.id+'/')}><JaText text={entry.data.title}/><Icon name="chevron" size={15}/></a>)}
+            {matching.map(c=><a href={path('#'+c.id)}><JaText text={matching.length > 1 ? c.label : ui.toShowcase}/><Icon name="chevron" size={15}/></a>)}
+          </section>
+        })}
+      </div>
+    </div>
+  </div>
+</Layout>

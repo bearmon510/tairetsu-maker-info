@@ -1,0 +1,49 @@
+---
+import { media, propAiCredit, umbrellaCredit } from '../data/media';
+import { chapters, type MediaSlot } from '../data/product';
+import { ui } from '../data/ui';
+import Capture from './Capture.astro';
+import Icon from './Icon.astro';
+
+interface Props { name: MediaSlot }
+const { name } = Astro.props;
+const views = media[name];
+const hero = name === 'stage-100';
+const paired = name === 'viewer-phone' || name === 'device-plans';
+const switchable = !paired && views.length > 1;
+const label = chapters.find(c => c.mediaSlot === name)!.label;
+---
+<div class:list={['media-stage', { paired }]} data-media-slot={name}>
+  {switchable &&
+    <div class="view-switch" role="group" aria-label={label + 'の表示切替'}>
+      {views.map((view,i) => (
+        <button aria-pressed={i === 0} aria-controls={name+'-'+i}>
+          {hero && <Icon name={(['cube','grid','play'] as const)[i]} size={17}/>}
+          {view.label}
+        </button>
+      ))}
+    </div>
+  }
+  {views.map((asset,i) => (
+    <div class="media-view" id={name+'-'+i} hidden={switchable && i !== 0}>
+      <Capture asset={asset} priority={hero && i === 0}
+        caption={hero ? ui.sampleLabel : asset.device === 'comparison' ? umbrellaCredit : asset.src === 'media/prop-ai-demo.mp4' ? propAiCredit : paired ? asset.label : undefined}/>
+    </div>
+  ))}
+</div>
+<script>
+  for (const group of document.querySelectorAll('.view-switch')) {
+    const buttons = group.querySelectorAll('button');
+    const panels = Array.from(buttons, button => document.getElementById(button.getAttribute('aria-controls')!)!);
+    buttons.forEach((button, index) => {
+      button.addEventListener('click', () => {
+        if (!panels[index].hidden) return;
+        buttons.forEach((other, i) => {
+          other.setAttribute('aria-pressed', String(i === index));
+          if (i !== index) panels[i].querySelector('video')?.pause();
+          panels[i].hidden = i !== index;
+        });
+      });
+    });
+  }
+</script>

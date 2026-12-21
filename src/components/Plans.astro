@@ -1,0 +1,39 @@
+---
+import { chapters, product, plans, commonFeatures, devices } from '../data/product';
+import { ui, homeText as h } from '../data/ui';
+import ChapterHeading from './ChapterHeading.astro';
+import MediaStage from './MediaStage.astro';
+import Icon from './Icon.astro';
+const chapter = chapters[14], pro = product.pro;
+---
+<section class="plans wrap" id={chapter.id}>
+  <div class="plan-intro">
+    <ChapterHeading chapter={chapter}/>
+    <MediaStage name={chapter.mediaSlot}/>
+  </div>
+  <h3 id="devices">{ui.devices}</h3>
+  <div class="plan-card">
+    <table aria-labelledby="devices">
+      <thead><tr><th scope="col">{h.comparison}</th><th scope="col">iPad <small class="badge">{ui.recommend}</small></th><th scope="col">iPhone</th></tr></thead>
+      <tbody>{devices.map(([label,ipad,iphone])=><tr><th scope="row">{label}</th><td>{ipad}</td><td>{iphone}</td></tr>)}</tbody>
+    </table>
+  </div>
+  <h3 id="price">{ui.price}</h3>
+  <div class="plan-card">
+    <table aria-labelledby="price">
+      <thead><tr><th scope="col">{ui.features}</th><th scope="col">{ui.free}</th><th scope="col">{pro.name}</th></tr></thead>
+      <tbody>
+        <tr class="price"><th scope="row">{h.cost}</th><td>¥0</td><td><span>{h.month} {pro.monthly}</span> <span>{h.year} {pro.yearly}</span></td></tr>
+        {plans.map(([label,free,paid])=><tr><th scope="row">{label}</th><td>{free}</td><td>{paid}</td></tr>)}
+        <tr><th class="common" colspan="3">無料版と{pro.name}の共通機能</th></tr>
+        {commonFeatures.map(([label,detail])=><tr><th scope="row">{label}</th><td colspan="2">{detail}</td></tr>)}
+      </tbody>
+    </table>
+  </div>
+  <div class="notes">
+    <p>{h.extra}は{pro.credits}{h.times} {pro.price}（{h.forever}）。{ui.keep}</p>
+    <p>{ui.trial}</p>
+    <p>{ui.note}</p>
+  </div>
+  <a class="pill" href={product.store}>{h.freeStart}<Icon name="upRight"/></a>
+</section>

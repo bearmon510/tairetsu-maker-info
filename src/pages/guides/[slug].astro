@@ -1,0 +1,70 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { render } from 'astro:content';
+import { recipes } from '../../lib/guides';
+import { path } from '../../lib/paths';
+import { ui } from '../../data/ui';
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import JaText from '../../components/JaText.astro';
+import GuideHeading2 from '../../components/GuideHeading2.astro';
+import GuideHeading3 from '../../components/GuideHeading3.astro';
+import '../../styles/guides.css';
+
+export function getStaticPaths() {
+  return recipes.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, next: recipes[(i+1)%recipes.length] },
+  }));
+}
+interface Props { entry: CollectionEntry<'guides'>; next: CollectionEntry<'guides'> }
+const { entry, next } = Astro.props;
+const { Content, headings } = await render(entry);
+const toc = [...headings.filter(h => h.depth === 2), { slug: 'next', text: ui.next }];
+---
+<Layout title={entry.data.title} description={entry.data.description}>
+  <div class="guides-bg">
+    <div class="reader wrap">
+      <aside>
+        <a class="link" href={path('guides/')}><Icon name="book"/>{ui.guideTitle}</a>
+        <div class="toc-panel" role="navigation" aria-label={ui.toc}>
+          <p>{ui.toc}</p>
+          <div class="toc-items">
+            {toc.map(h=><a class="toc-link" href={'#'+h.slug}><JaText text={h.text}/></a>)}
+          </div>
+        </div>
+      </aside>
+      <article>
+        <div data-pagefind-body>
+          <h1 data-pagefind-meta={`title:${entry.data.title}`}><JaText bare text={entry.data.title}/></h1>
+          <p class="lead">{entry.data.description}</p>
+          <Content components={{ h2: GuideHeading2, h3: GuideHeading3 }}/>
+        </div>
+        <div id="next">
+          <h2>{ui.next}</h2>
+          <a href={path('guides/'+next.id+'/')}><JaText text={next.data.title}/><Icon name="arrow" size={22}/></a>
+          <a class="link" href={path('guides/')}>{ui.guideTitle}<Icon name="chevron" size={16}/></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</Layout>
+<script>
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.toc-link'));
+  const sections = links.map(a => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+  let active = -1;
+  function highlight() {
+    let current = 0;
+    sections.forEach((section,i) => {
+      if (section && section.getBoundingClientRect().top < 148) current = i;
+    });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight-2) current = sections.length-1;
+    if (current !== active) {
+      links[active]?.removeAttribute('aria-current');
+      links[current]?.setAttribute('aria-current','location');
+      active = current;
+    }
+  }
+  window.addEventListener('scroll',highlight,{passive:true});
+  highlight();
+</script>

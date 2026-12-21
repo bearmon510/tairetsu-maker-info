@@ -1,0 +1,21 @@
+---
+import { type Chapter, numberOf } from '../data/product';
+import { ui } from '../data/ui';
+import { guideLink } from '../lib/guides';
+import Icon from './Icon.astro';
+import JaText from './JaText.astro';
+interface Props { chapter: Chapter }
+const { chapter } = Astro.props;
+const guide = guideLink(chapter.category);
+const demo = chapter.id.startsWith('demo-') && chapter.id.replace('demo-', 'try-');
+---
+<div class="chapter-heading">
+  <p class="eyebrow"><span>{numberOf(chapter)}</span>{chapter.label}</p>
+  <h2><JaText bare text={chapter.title}/></h2>
+  <p class="blurb">{chapter.body}</p>
+  {(guide || demo) && <div class="chapter-links">
+    {demo && <a class="link" href={'#'+demo}>操作を試す<Icon name="down" size={16}/></a>}
+    {guide && <a class="link" href={guide}>{ui.read}<Icon name="chevron" size={15}/></a>}
+    {chapter.id === 'props' && <a class="link" href="#plans">料金を比較する<Icon name="down" size={16}/></a>}
+  </div>}
+</div>

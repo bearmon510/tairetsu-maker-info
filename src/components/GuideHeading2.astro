@@ -1,0 +1,15 @@
+---
+import { splitJaPhrases } from '../lib/ja-phrase';
+const props = Astro.props;
+const raw = (await Astro.slots.render('default')).trim();
+const hasMarkup = /<[a-z!/]/i.test(raw);
+const parts = hasMarkup
+  ? null
+  : splitJaPhrases(raw).map(chunk => ({
+      body: chunk.trimEnd(),
+      trail: chunk.slice(chunk.trimEnd().length),
+    }));
+---
+<h2 {...props}>
+  {parts ? parts.map(({ body, trail }) => <><span class="phrase">{body}</span>{trail}</>) : <Fragment set:html={raw} />}
+</h2>

@@ -1,0 +1,90 @@
+---
+import { ui } from '../data/ui';
+import Icon from './Icon.astro';
+import { recipes } from '../lib/guides';
+import { path } from '../lib/paths';
+const preview = import.meta.env.DEV ? recipes.map(entry => ({
+  url: path('guides/'+entry.id+'/'), title: entry.data.title, description: entry.data.description, body: entry.body,
+})) : undefined;
+---
+<div class="search-box" role="search" data-preview={preview ? JSON.stringify(preview) : undefined}>
+  <label><Icon name="search" size={22}/>
+    <input id="query" type="search" placeholder={ui.placeholder} aria-label={ui.search} autocomplete="off"/>
+  </label>
+  <button id="clear" hidden aria-label={ui.clear}><Icon name="close"/></button>
+</div>
+<div id="search-results">
+  <div role="status" aria-live="polite"></div>
+  <ul></ul>
+</div>
+<script>
+  import { path } from '../lib/paths';
+  import { ui } from '../data/ui';
+
+  import { searchExcerpt, type SearchHit as Hit } from '../lib/search-excerpt';
+  interface Index { search(query: string): Promise<{ results: { data(): Promise<Hit> }[] }> }
+  const query = document.querySelector<HTMLInputElement>('#query')!;
+  const clear = document.querySelector<HTMLButtonElement>('#clear')!;
+  const status = document.querySelector<HTMLElement>('#search-results [role=status]')!;
+  const list = document.querySelector<HTMLUListElement>('#search-results ul')!;
+  let ready: Promise<Index> | undefined;
+  async function load(): Promise<Index> {
+    const basePath = path('pagefind/');
+    const url = basePath + 'pagefind.js';
+    const pagefind = await import(/* @vite-ignore */ url);
+    return pagefind.createInstance({basePath,baseUrl:path(),excerptLength:32});
+  }
+  async function search(term: string): Promise<Hit[]> {
+    if (import.meta.env.DEV) {
+      // Astro dev runs before Pagefind has a dist/ directory to index.
+      const entries: {url:string;title:string;description:string;body:string}[] =
+        JSON.parse(document.querySelector<HTMLElement>('.search-box')!.dataset.preview ?? '[]');
+      return entries.filter(e => (e.title+e.description+e.body).toLowerCase().includes(term.toLowerCase()))
+        .map(e => ({url:e.url,meta:{title:e.title},excerpt:e.description,content:e.description}));
+    }
+    const index = await (ready ??= load());
+    const { results } = await index.search(term);
+    return Promise.all(results.map(hit => hit.data()));
+  }
+  function row(hit: Hit, term: string) {
+    const li = document.createElement('li'), a = document.createElement('a');
+    a.href = hit.url;
+    const title = document.createElement('strong'), excerpt = document.createElement('span');
+    title.textContent = hit.meta.title;
+    const excerptText = searchExcerpt(hit, term);
+    for (const part of excerptText.split(/(<mark>.*?<\/mark>)/g)) {
+      if (part.startsWith('<mark>')) {
+        const mark = document.createElement('mark');
+        mark.textContent = part.slice(6,-7);
+        excerpt.append(mark);
+      } else excerpt.append(part);
+    }
+    a.append(title, excerpt);
+    li.append(a);
+    return li;
+  }
+  let revision = 0, timeout = 0;
+  function update() {
+    const current = ++revision, term = query.value.trim();
+    window.clearTimeout(timeout);
+    list.replaceChildren();
+    clear.hidden = !query.value;
+    status.textContent = term ? ui.searching : '';
+    if (!term) return;
+    timeout = window.setTimeout(async () => {
+      try {
+        const hits = await search(term);
+        if (revision !== current) return;
+        status.textContent = hits.length ? ui.resultCount(hits.length) : ui.empty;
+        list.replaceChildren(...hits.map(hit => row(hit, term)));
+      } catch {
+        ready = undefined;
+        if (revision === current) status.textContent = ui.unavailable;
+      }
+    },180);
+  }
+  query.addEventListener('input', e => { if (!(e as InputEvent).isComposing) update(); });
+  query.addEventListener('compositionend',update);
+  clear.addEventListener('click', () => { query.value = ''; update(); query.focus(); });
+  update();
+</script>
