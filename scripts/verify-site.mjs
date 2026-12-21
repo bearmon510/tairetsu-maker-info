@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { createInstance } from '../dist/pagefind/pagefind.js';
 import { searchExcerpt } from '../src/lib/search-excerpt.ts';
 import { categories, chapters } from '../src/data/product.ts';
-import { media, dimensions, batchSlots, propAiDemoPoster, umbrellaComparisonPoster, umbrellaCredit } from '../src/data/media.ts';
+import { media, dimensions, batchSlots, rangeSelectPoster, propAiDemoPoster, umbrellaComparisonPoster, umbrellaCredit } from '../src/data/media.ts';
 
 const origin = 'https://bearmon510.github.io';
 const base = '/tairetsu-maker-info/';
@@ -22,6 +22,10 @@ const guides = {
   mirror: {
     slug: 'mirror-and-swap', query: 'ミラー配置',
     files: ['mirror-placement.webp', 'swap-mode.webp'],
+  },
+  select: {
+    slug: 'range-selection', query: '範囲選択',
+    files: ['range-select-move.mp4', 'range-select-transform.webp'],
   },
   takes: {
     slug: 'choreo-assist-and-takes', query: '比較テイク',
@@ -54,7 +58,7 @@ const guides = {
     files: ['export-pdf-preview.webp', 'roster-board.webp', 'export-share-sheet.webp', 'editor-iphone-2d.webp'],
   },
 };
-assert.equal(categories.length, 12);
+assert.equal(categories.length, 13);
 assert.deepEqual(Object.keys(guides), categories.map(c => c.id));
 const routes = categories.map(c => guideBase + guides[c.id].slug + '/');
 const pages = new Map();
@@ -83,7 +87,7 @@ assert.deepEqual(
   slots,
   chapters.map((c) => c.mediaSlot),
 );
-assert.equal(new Set(slots).size, 15);
+assert.equal(new Set(slots).size, 16);
 assert.deepEqual(new Set([...pages.keys()].filter(r => r.startsWith(guideBase) && r !== guideBase)), new Set(routes));
 const cards = [...hub.html.matchAll(/<a href="([^"]+)">\s*<div class="recipe-cover">/g)];
 assert.deepEqual(cards.map(m => m[1]), routes, 'Guide cards must follow the product category order');
@@ -96,7 +100,7 @@ for (const file of files) {
   assert.deepEqual(readFileSync(join('dist/media', file)), readFileSync(join('public/media', file)), file);
 }
 for (const [, id] of home.html.matchAll(/aria-controls="([^"]+)"/g)) assert.ok(home.ids.includes(id), id);
-const recordings = new Map([...Object.values(media).flat(), batchSlots, propAiDemoPoster, umbrellaComparisonPoster]
+const recordings = new Map([...Object.values(media).flat(), batchSlots, rangeSelectPoster, propAiDemoPoster, umbrellaComparisonPoster]
   .map(asset => [base + asset.src, asset]));
 let figureCount = 0;
 for (const [i, { id }] of categories.entries()) {
@@ -166,7 +170,7 @@ for (const [route, { html }] of pages) {
 for (const [url] of readme.matchAll(/https:\/\/bearmon510\.github\.io\/[^"\s)]+/g)) checkLink(base, url);
 console.log(pages.size + ' pages, ' + slots.length + ' slots, ' + checked + ' internal references including README OK');
 const meta = JSON.parse(readFileSync('dist/pagefind/pagefind-entry.json', 'utf8'));
-assert.equal(meta.languages.ja.page_count, 12);
+assert.equal(meta.languages.ja.page_count, 13);
 const basePath = base + 'pagefind/';
 globalThis.fetch = async (resource) => {
   const { pathname } = new URL(resource, origin);

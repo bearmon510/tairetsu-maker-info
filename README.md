@@ -47,9 +47,17 @@
 
 [ミラー配置を試す](https://bearmon510.github.io/tairetsu-maker-info/#try-mirror)　·　[連続2タップ入れ替えを試す](https://bearmon510.github.io/tairetsu-maker-info/#try-swap)
 
+## 範囲選択でまとめて移動・回転・整列
+
+<a href="https://bearmon510.github.io/tairetsu-maker-info/#range-select">
+  <img src="assets/readme/range-select.gif" width="100%" alt="選択モードで隊列表の外側から8人を囲み、まとめて移動・回転・整列を行う流れ">
+</a>
+
+<sub>「選択モード」で隊列表の外側の余白からドラッグして複数人を選び、間隔を保ったまま移動・キャンバス上のハンドルで回転・均等配置・反転・グループ化までまとめて操作できます（[紹介サイトで60fps動画を見る](https://bearmon510.github.io/tairetsu-maker-info/#range-select)）。</sub>
+
 ## 無料で使える主な機能
 
-- **隊列作成**　ステージ・パレード編集、一括配置、ミラー配置、連続2タップ入れ替え、振付アシストと比較テイク。
+- **隊列作成**　ステージ・パレード編集、範囲選択（まとめて移動・回転・整列・反転・道具も一緒に選択）、一括配置、ミラー配置、連続2タップ入れ替え、振付アシストと比較テイク。
 - **3D・道具演出**　3D表示・直接編集、背景幕作成（無地の幕・旗）、和傘シミュレーター、AIによる道具作成（初回3回お試し）。
 - **音楽・拍管理**　端末内AI拍解析と波形タイムライン。音源ファイルは端末内のみに保存され、クラウドには送信されません。
 - **共有・同期**　閲覧リンク（ブラウザ2D・アプリ内3D）、最大8人の共同編集、iCloud同期。
@@ -71,15 +79,16 @@
 | :--- | :--- |
 | 大画面で隊列全体を見ながら編集できます。対応機種ではApple Pencilによる直接描画にも対応しています。 | 閲覧や確認、軽い編集に便利です。指での編集やアプリ内3D確認にも対応しています（Apple Pencil非対応）。 |
 
-## [機能一覧（15機能）](https://bearmon510.github.io/tairetsu-maker-info/#features)
+## [機能一覧（16機能）](https://bearmon510.github.io/tairetsu-maker-info/#features)
 
 | 隊列をつくる | 演出を仕上げる | 共有・書き出し |
 | :--- | :--- | :--- |
-| [01　ステージ編集](https://bearmon510.github.io/tairetsu-maker-info/#stage) | [06　パレード編集](https://bearmon510.github.io/tairetsu-maker-info/#parade) | [11　和傘シミュレーター](https://bearmon510.github.io/tairetsu-maker-info/#umbrella) |
-| [02　一括配置と動線の最適化](https://bearmon510.github.io/tairetsu-maker-info/#demo-batch) | [07　音楽・AI拍解析](https://bearmon510.github.io/tairetsu-maker-info/#music) | [12　閲覧リンク・iPhone](https://bearmon510.github.io/tairetsu-maker-info/#share) |
-| [03　ミラー配置](https://bearmon510.github.io/tairetsu-maker-info/#demo-mirror) | [08　Apple Pencil](https://bearmon510.github.io/tairetsu-maker-info/#pencil) | [13　共同編集・iCloud](https://bearmon510.github.io/tairetsu-maker-info/#sync) |
-| [04　連続2タップ入れ替え](https://bearmon510.github.io/tairetsu-maker-info/#demo-swap) | [09　3D表示・直接編集](https://bearmon510.github.io/tairetsu-maker-info/#depth) | [14　A4 PDF・名簿](https://bearmon510.github.io/tairetsu-maker-info/#export) |
-| [05　振付アシスト・比較テイク](https://bearmon510.github.io/tairetsu-maker-info/#takes) | [10　背景幕作成・道具作成](https://bearmon510.github.io/tairetsu-maker-info/#props) | [15　対応端末・料金](https://bearmon510.github.io/tairetsu-maker-info/#plans) |
+| [01　ステージ編集](https://bearmon510.github.io/tairetsu-maker-info/#stage) | [07　パレード編集](https://bearmon510.github.io/tairetsu-maker-info/#parade) | [12　和傘シミュレーター](https://bearmon510.github.io/tairetsu-maker-info/#umbrella) |
+| [02　一括配置と動線の最適化](https://bearmon510.github.io/tairetsu-maker-info/#demo-batch) | [08　音楽・AI拍解析](https://bearmon510.github.io/tairetsu-maker-info/#music) | [13　閲覧リンク・iPhone](https://bearmon510.github.io/tairetsu-maker-info/#share) |
+| [03　ミラー配置](https://bearmon510.github.io/tairetsu-maker-info/#demo-mirror) | [09　Apple Pencil](https://bearmon510.github.io/tairetsu-maker-info/#pencil) | [14　共同編集・iCloud](https://bearmon510.github.io/tairetsu-maker-info/#sync) |
+| [04　連続2タップ入れ替え](https://bearmon510.github.io/tairetsu-maker-info/#demo-swap) | [10　3D表示・直接編集](https://bearmon510.github.io/tairetsu-maker-info/#depth) | [15　A4 PDF・名簿](https://bearmon510.github.io/tairetsu-maker-info/#export) |
+| [05　範囲選択・まとめて移動](https://bearmon510.github.io/tairetsu-maker-info/#range-select) | [11　背景幕作成・道具作成](https://bearmon510.github.io/tairetsu-maker-info/#props) | [16　対応端末・料金](https://bearmon510.github.io/tairetsu-maker-info/#plans) |
+| [06　振付アシスト・比較テイク](https://bearmon510.github.io/tairetsu-maker-info/#takes) | | |
 
 ### [完全ガイド](https://bearmon510.github.io/tairetsu-maker-info/guides/)
 
@@ -88,15 +97,16 @@
 | [01　ステージ隊列表の基本操作](https://bearmon510.github.io/tairetsu-maker-info/guides/stage-basics/) | 舞台の寸法と目盛り、視点、名簿とグループ分け |
 | [02　一括配置で12人をV字に並べる](https://bearmon510.github.io/tairetsu-maker-info/guides/batch-placement/) | 枠の置き方、割当モードと動線の比較 |
 | [03　ミラー配置と連続2タップ入れ替え](https://bearmon510.github.io/tairetsu-maker-info/guides/mirror-and-swap/) | 左右対称の配置、隊形を保ったままの入れ替え |
-| [04　振付アシストと比較テイク](https://bearmon510.github.io/tairetsu-maker-info/guides/choreo-assist-and-takes/) | シーンと別案の作成、3D左右比較、前シーン薄表示 |
-| [05　パレード隊列の作成と沿道3D確認](https://bearmon510.github.io/tairetsu-maker-info/guides/parade-mode/) | 先頭距離と列の間隔、横断幕や大旗の見え方 |
-| [06　音楽と端末内AI拍解析](https://bearmon510.github.io/tairetsu-maker-info/guides/music-and-beat-sync/) | 音源の読み込み、波形と拍に合わせたシーンの調整 |
-| [07　Apple Pencilの手書きメモ](https://bearmon510.github.io/tairetsu-maker-info/guides/apple-pencil-drawing/) | 対応するiPadでの描画、動線の書き直し |
-| [08　客席視点の3D表示と直接編集](https://bearmon510.github.io/tairetsu-maker-info/guides/stage-3d-view-and-edit/) | 重なり確認、乗れる台の高さ、4画面マルチカム |
-| [09　3D道具工房の背景幕作成と道具作成](https://bearmon510.github.io/tairetsu-maker-info/guides/prop-studio-and-ai-3d/) | 写真幕の四隅補正、AIによる道具作成、マイ道具 |
-| [10　和傘シミュレーター](https://bearmon510.github.io/tairetsu-maker-info/guides/wagasa-simulator/) | 赤と金の開閉、連鎖とソロ、実演舞との比較動画（音声あり） |
-| [11　閲覧リンク・共同編集・iCloud同期](https://bearmon510.github.io/tairetsu-maker-info/guides/share-collab-and-sync/) | 座標の読み方、iPhoneでの3D確認、編集と同期の違い |
-| [12　書き出し・対応端末と料金](https://bearmon510.github.io/tairetsu-maker-info/guides/export-roster-and-plans/) | A4ベクターPDF、画像、Excel・PDF名簿、ZIP、無料機能とPro |
+| [04　範囲選択でまとめて移動・回転・整列する](https://bearmon510.github.io/tairetsu-maker-info/guides/range-selection/) | 外側からの囲み選択、まとめて移動、回転、均等配置、列ローテーション、道具も一緒に選択 |
+| [05　振付アシストと比較テイク](https://bearmon510.github.io/tairetsu-maker-info/guides/choreo-assist-and-takes/) | シーンと別案の作成、3D左右比較、前シーン薄表示 |
+| [06　パレード隊列の作成と沿道3D確認](https://bearmon510.github.io/tairetsu-maker-info/guides/parade-mode/) | 先頭距離と列の間隔、横断幕や大旗の見え方 |
+| [07　音楽と端末内AI拍解析](https://bearmon510.github.io/tairetsu-maker-info/guides/music-and-beat-sync/) | 音源の読み込み、波形と拍に合わせたシーンの調整 |
+| [08　Apple Pencilの手書きメモ](https://bearmon510.github.io/tairetsu-maker-info/guides/apple-pencil-drawing/) | 対応するiPadでの描画、動線の書き直し |
+| [09　客席視点の3D表示と直接編集](https://bearmon510.github.io/tairetsu-maker-info/guides/stage-3d-view-and-edit/) | 重なり確認、乗れる台の高さ、4画面マルチカム |
+| [10　3D道具工房の背景幕作成と道具作成](https://bearmon510.github.io/tairetsu-maker-info/guides/prop-studio-and-ai-3d/) | 写真幕の四隅補正、AIによる道具作成、マイ道具 |
+| [11　和傘シミュレーター](https://bearmon510.github.io/tairetsu-maker-info/guides/wagasa-simulator/) | 赤と金の開閉、連鎖とソロ、実演舞との比較動画（音声あり） |
+| [12　閲覧リンク・共同編集・iCloud同期](https://bearmon510.github.io/tairetsu-maker-info/guides/share-collab-and-sync/) | 座標の読み方、iPhoneでの3D確認、編集と同期の違い |
+| [13　書き出し・対応端末と料金](https://bearmon510.github.io/tairetsu-maker-info/guides/export-roster-and-plans/) | A4ベクターPDF、画像、Excel・PDF名簿、ZIP、無料機能とPro |
 
 [App Store で入手](https://apps.apple.com/jp/app/id6797357395)　·　[サポート](https://tairetsu-maker.vercel.app/support.html)
 

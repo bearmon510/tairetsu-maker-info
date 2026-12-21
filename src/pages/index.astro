@@ -42,8 +42,8 @@ import '../styles/home.css';
   </section>
   <div class="gallery">
     <div class="wrap">
-      {chapters.slice(4,14).map(chapter => (
-        <section class:list={['feature', { wide: chapter.id === 'depth' || chapter.id === 'props' }]} id={chapter.id}>
+      {chapters.slice(4,-1).map(chapter => (
+        <section class:list={['feature', { wide: chapter.id === 'range-select' || chapter.id === 'depth' || chapter.id === 'props' }]} id={chapter.id}>
           <div class="card-copy">
             <ChapterHeading chapter={chapter}/>
             {chapter.id === 'props' && <div class="pro-note">

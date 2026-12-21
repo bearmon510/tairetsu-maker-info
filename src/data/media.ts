@@ -41,6 +41,11 @@ export const batchSlots = photo(
   '一括配置モード',
   '複数グループの配置枠と「自動配置」が表示された一括配置モード',
 );
+export const rangeSelectPoster = photo(
+  'range-select-move.webp',
+  '範囲選択（動画）',
+  '選択モードで隊列表の外側から8人を囲み、移動・回転・整列を行う画面',
+);
 export const umbrellaCredit = '2026年度 おどりっつ（第28回 にっぽんど真ん中祭り）の演舞映像と比較（音声あり）';
 export const propAiCredit = '2026年度 おどりっつ（第28回 にっぽんど真ん中祭り）の演舞映像から切り抜き・AI作成';
 export const propAiDemoPoster = photo(
@@ -79,6 +84,19 @@ export const media = {
       'swap-mode.webp',
       '連続2タップ入れ替え',
       'あかりにオレンジのリングが付き「入れ替え先をタップ」と表示された画面',
+    ),
+  ],
+  'range-select': [
+    video(
+      'range-select-move.mp4',
+      rangeSelectPoster,
+      '範囲選択の動画',
+      '選択モードで隊列表の外側から8人を囲み、まとめて移動・回転・整列を行う60fps収録',
+    ),
+    photo(
+      'range-select-transform.webp',
+      '回転・変形ツール',
+      '配置・変形ツールの回転・変形タブ。角度・間隔倍率・枠内反転をまとめて適用できる画面',
     ),
   ],
   'compare-takes': [
