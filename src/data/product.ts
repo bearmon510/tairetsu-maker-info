@@ -1,7 +1,7 @@
 export const product = {
   name: '隊列メーカー',
   version: 'v2.0.0',
-  build: 94,
+  build: 97,
   store: 'https://apps.apple.com/jp/app/id6797357395',
   support: 'https://tairetsu-maker.vercel.app/support.html',
   description:
